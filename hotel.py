@@ -4,11 +4,9 @@ import os
 
 db_path = "hotels.db"
 
-#  Supprimer la base existante pour repartir propre
 if os.path.exists(db_path):
     os.remove(db_path)
 
-#  Création de la base et des tables
 conn = sqlite3.connect(db_path)
 cursor = conn.cursor()
 cursor.execute("PRAGMA foreign_keys = ON;")
@@ -85,14 +83,12 @@ CREATE TABLE OCCUPATIONS(
 conn.commit()
 conn.close()
 
-#  Fonction pour insérer les CSV
 def insert_data_from_csv(db_path, csv_path, table_name):
     df = pd.read_csv(csv_path)
     conn = sqlite3.connect(db_path)
     df.to_sql(table_name, conn, if_exists='append', index=False)
     conn.close()
 
-#  Import des CSV dans la base
 csv_files = ['HOTELS.csv', 'TYPESCHAMBRE.csv', 'CHAMBRES.csv',
              'CLIENTS.csv', 'RESERVATIONS.csv', 'OCCUPATIONS.csv']
 

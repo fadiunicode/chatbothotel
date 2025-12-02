@@ -8,7 +8,7 @@ import google.generativeai as genai
 
 
 load_dotenv()
-GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
+GOOGLE_API_KEY = os.getenv("**********")
 
 try:
     genai.configure(api_key=GOOGLE_API_KEY)
